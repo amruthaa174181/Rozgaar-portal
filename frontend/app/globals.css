@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 245, 245, 255;
+  --background-end-rgb: 255, 255, 255;
+  --primary-color: 79, 70, 229; /* indigo-600 */
+  --secondary-color: 139, 92, 246; /* purple-600 */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 15, 15, 30;
+    --background-end-rgb: 30, 30, 45;
+    --primary-color: 99, 102, 241; /* indigo-400 */
+    --secondary-color: 167, 139, 250; /* purple-400 */
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+  min-height: 100vh;
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+input:focus, button:focus, a:focus {
+  outline-offset: 2px;
+  outline-width: 3px;
+}
+
+/* Prevent browser forced dark mode from breaking input visibility */
+input,
+textarea,
+select {
+  color-scheme: inherit;
+  --tw-text-opacity: 1;
+}
+
+/* Ensure light themed inputs always have visible text */
+.bg-white input,
+.bg-white textarea,
+.bg-white select,
+[class*="bg-white/"] input,
+[class*="bg-white/"] textarea,
+[class*="bg-white/"] select {
+  color: rgb(0 0 0 / var(--tw-text-opacity));
+  caret-color: rgb(0 0 0 / var(--tw-text-opacity));
+}
+
+/* Force placeholder visibility */
+input::placeholder,
+textarea::placeholder {
+  color: rgb(107 114 128 / 1);
+  opacity: 1;
+}
+
+/* Override browser dark mode for date inputs specifically */
+input[type="date"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"] {
+  color-scheme: inherit;
+}

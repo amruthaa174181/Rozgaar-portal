@@ -1,0 +1,17 @@
+
+# Android / Gradle
+.gradle/
+**/.gradle/
+build/
+**/build/
+.idea/
+**/.idea/
+
+# Node
+node_modules/
+**/node_modules/
+
+# Environment and local configuration
+frontend/.env
+**/.env
+mobile-app/SmartRozgaarApp/local.properties
